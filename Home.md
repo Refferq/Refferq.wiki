@@ -1,7 +1,7 @@
 # Welcome to the Refferq Wiki! 🎉
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/refferq/refferq/main/public/images/logo/refferq-logo.svg" alt="Refferq Logo" width="200"/>
+  <img src="https://raw.githubusercontent.com/refferq/refferq/main/public/images/refferq-logo.svg" alt="Refferq Logo" width="200"/>
 </p>
 
 <p align="center">
