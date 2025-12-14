@@ -1,354 +1,260 @@
-# Changelog
-
-All notable changes to Refferq will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
----
-
-## [1.0.0] - 2025-10-10
-
-### 🎉 Initial Release
-
-The first stable release of Refferq - a comprehensive open-source affiliate management platform.
-
-### ✨ Added
-
-#### Core Features
-- **User Authentication**
-  - JWT-based authentication system
-  - OTP (One-Time Password) email verification
-  - Password-less login flow
-  - Session management with cookies
-  - Secure token refresh mechanism
-
-- **Admin Dashboard**
-  - Comprehensive analytics overview
-  - Affiliate management (approve, reject, suspend)
-  - Referral tracking and approval
-  - Commission management
-  - Payout processing interface
-  - Program settings configuration
-  - Batch operations (status changes, deletions)
-
-- **Affiliate Portal**
-  - Personal dashboard with earnings overview
-  - Referral submission form
-  - Referral history and status tracking
-  - Commission breakdown
-  - Payout history
-  - Profile management
-  - Unique referral code and links
-
-- **Referral System**
-  - Manual referral submission
-  - Automatic tracking with referral codes
-  - Status workflow (PENDING → APPROVED/REJECTED)
-  - Referral details (name, email, company, value)
-  - Notes and feedback system
-
-- **Commission System**
-  - Flexible commission rules (percentage & fixed)
-  - Automatic commission calculation
-  - Commission approval workflow
-  - Commission history tracking
-  - Unpaid/paid status management
-
-- **Payout System**
-  - Multiple payout methods (Bank CSV, Stripe Connect)
-  - Batch payout processing
-  - Payout history tracking
-  - Status tracking (PENDING, PROCESSING, COMPLETED, FAILED)
-  - Minimum payout thresholds
-
-- **Email Notifications**
-  - Welcome emails for new registrations
-  - Referral submission notifications to admins
-  - Approval/rejection emails to affiliates
-  - Payout confirmation emails
-  - Password reset emails
-  - Email verification
-  - Professional HTML templates with Refferq branding
-
-- **User Management**
-  - Role-based access (ADMIN, AFFILIATE)
-  - Status management (PENDING, ACTIVE, INACTIVE, SUSPENDED)
-  - User profile management
-  - Account settings
-  - Group assignments
-
-#### API Endpoints (31 Total)
-
-**Admin API (18 endpoints)**
-- `GET/POST /api/admin/affiliates` - List and manage affiliates
-- `PATCH/DELETE /api/admin/affiliates/[id]` - Update/delete individual affiliate
-- `POST /api/admin/affiliates/batch` - Batch operations
-- `GET /api/admin/dashboard` - Dashboard analytics
-- `GET /api/admin/analytics` - Detailed analytics
-- `GET /api/admin/reports` - Generate reports
-- `GET/POST /api/admin/referrals` - Manage referrals
-- `PUT/PATCH/DELETE /api/admin/referrals/[id]` - Update/delete referral
-- `GET/POST /api/admin/payouts` - Process payouts
-- `GET/PUT /api/admin/settings` - Program settings
-- `GET/PUT /api/admin/settings/profile` - Admin profile
-- `PUT /api/admin/settings/integration` - Integration settings
-- `POST /api/admin/emails/test` - Test email configuration
-
-**Affiliate API (6 endpoints)**
-- `GET/POST /api/affiliate/referrals` - Submit and view referrals
-- `GET /api/affiliate/payouts` - View payout history
-- `GET/PUT /api/affiliate/profile` - Manage profile
-
-**Auth API (7 endpoints)**
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `POST /api/auth/logout` - User logout
-- `GET /api/auth/me` - Get current user
-- `POST /api/auth/send-otp` - Send OTP code
-- `POST /api/auth/verify-otp` - Verify OTP code
-
-**Webhook API (1 endpoint)**
-- `POST /api/webhook/conversion` - External conversion tracking
-
-**Testing API (1 endpoint)**
-- `POST /api/test/email` - Email testing
-
-#### Database Schema
-- **Users** - User accounts with roles and status
-- **Affiliates** - Affiliate profiles with referral codes
-- **Referrals** - Tracked referrals with commissions
-- **Commissions** - Commission records and calculations
-- **Payouts** - Payout history and status
-- **AuditLogs** - Activity tracking and auditing
-- **ProgramSettings** - Configurable program settings
-
-#### Documentation
-- Comprehensive README.md
-- API documentation (2000+ lines)
-- Deployment guides (Vercel, AWS, Docker)
-- Database schema documentation
-- Email configuration guide (300+ lines)
-- Email implementation guide
-- Contributing guidelines
-- Code of Conduct
-- MIT License
-
-#### Developer Tools
-- Email testing script (`npm run test:email`)
-- Prisma Studio integration
-- TypeScript throughout
-- ESLint configuration
-- Prettier configuration
-- Environment variable templates
-
-#### UI/UX
-- Modern, responsive design
-- Tailwind CSS styling
-- Green branding (#10b981)
-- Mobile-friendly interface
-- Accessible forms
-- Loading states
-- Error handling
-- Toast notifications
-
-### 🔧 Technical Stack
-- **Frontend:** Next.js 15.2.3, React 19, TypeScript 5.8
-- **Backend:** Next.js App Router, API Routes
-- **Database:** PostgreSQL with Prisma ORM 6.16.3
-- **Authentication:** JWT via jose library
-- **Email:** Resend API
-- **Styling:** Tailwind CSS 3.4
-- **Validation:** Zod
-- **HTTP Client:** Axios
-- **Date Handling:** date-fns
-- **Icons:** Lucide React
-- **Charts:** Recharts
-
-### 📦 Dependencies
-- Production: 28 packages
-- Development: 24 packages
-- Zero vulnerabilities
-
-### 🚀 Deployment
-- Vercel deployment ready
-- Docker support
-- Environment variable configuration
-- Database migration support
-- Production build optimization
-
-### 📚 Wiki
-- Home page with navigation
-- Quick Start Guide (5-minute setup)
-- Roadmap with future features
-- Changelog (this page)
-- FAQ
-- Troubleshooting guide
-
----
-
-## [Unreleased]
-
-Features in development or planned for next release.
-
-### 🔄 In Progress
-- Enhanced analytics dashboard
-- Webhook system for integrations
-- Advanced search and filtering
-- Performance monitoring
-
-### 📝 Planned
-See our [Roadmap](Roadmap) for upcoming features.
-
----
-
-## Version History Summary
-
-| Version | Release Date | Highlights |
-|---------|--------------|------------|
-| 1.0.0 | 2025-10-10 | 🎉 Initial release with core features |
-
----
-
-## Migration Guides
-
-### From Pre-Release to 1.0.0
-
-No migration needed - this is the first stable release.
-
----
-
-## Breaking Changes
-
-### Version 1.0.0
-- First release - no breaking changes
-
----
-
-## Deprecations
-
-### Version 1.0.0
-- No deprecations in initial release
-
----
-
-## Security Updates
-
-### Version 1.0.0
-- JWT authentication with secure token handling
-- Password hashing with bcrypt
-- CSRF protection
-- XSS prevention
-- SQL injection prevention via Prisma
-- Rate limiting recommended for production
-
----
-
-## Known Issues
-
-### Version 1.0.0
-
-**Minor Issues:**
-- Email delivery may be slow with free Resend tier
-- Prisma Studio requires manual start
-- No automatic session refresh (manual re-login required)
-
-**Workarounds:**
-- Upgrade Resend plan for faster delivery
-- Use `npx prisma studio` command
-- Set longer JWT expiration times
-
-**Planned Fixes:**
-- Automatic session refresh (v1.1.0)
-- Integrated Prisma Studio (v1.2.0)
-- Email queue system (v1.3.0)
-
----
-
-## Contributors
-
-### Version 1.0.0
-
-Special thanks to everyone who contributed to the initial release:
-
-- **Refferq Team** - Core development
-- **Community** - Testing and feedback
-
-Want to contribute? See our [Contributing Guide](Contributing).
-
----
-
-## Release Notes Format
-
-Each release includes:
-
-### Added ✨
-New features and functionality
-
-### Changed 🔄
-Changes to existing features
-
-### Deprecated ⚠️
-Features marked for removal
-
-### Removed 🗑️
-Removed features
-
-### Fixed 🐛
-Bug fixes
-
-### Security 🔒
-Security improvements
-
----
-
-## Semantic Versioning
-
-Refferq follows [Semantic Versioning](https://semver.org/):
-
-- **MAJOR** (X.0.0) - Breaking changes
-- **MINOR** (1.X.0) - New features (backwards compatible)
-- **PATCH** (1.0.X) - Bug fixes (backwards compatible)
-
----
-
-## Release Schedule
-
-- **Patch Releases:** As needed (bug fixes)
-- **Minor Releases:** Quarterly (new features)
-- **Major Releases:** Annually (breaking changes)
-
----
-
-## Getting Updates
-
-Stay informed about new releases:
-
-- **[GitHub Releases](https://github.com/refferq/refferq/releases)** - Official releases
-- **[GitHub Watch](https://github.com/refferq/refferq)** - Get notifications
-- **[Roadmap](Roadmap)** - See what's coming
-- **Email:** hello@refferq.com - Contact for updates
-
----
-
-## Version Support
-
-| Version | Status | Support Until |
-|---------|--------|---------------|
-| 1.0.x | Current | Ongoing |
-
-### Support Policy
-- **Current Version:** Full support with updates
-- **Previous Minor:** Security updates only (6 months)
-- **Older Versions:** No support (upgrade recommended)
-
----
+# Welcome to the Refferq Wiki! 🎉
 
 <p align="center">
-  <strong>Have feedback on a release?</strong><br>
-  Share it in <a href="https://github.com/refferq/refferq/discussions">GitHub Discussions</a>
+  <img src="https://raw.githubusercontent.com/refferq/refferq/main/public/images/logo/refferq-logo.svg" alt="Refferq Logo" width="200"/>
 </p>
 
 <p align="center">
-  Last Updated: October 10, 2025
+  <strong>The Open Source Affiliate Management Platform</strong>
+</p>
+
+---
+
+## 📚 Documentation Navigation
+
+### Getting Started
+- **[Home](Home)** - You are here!
+- **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in 5 minutes
+- **[Installation](Installation)** - Detailed installation instructions
+- **[Configuration](Configuration)** - Environment variables and settings
+- **[Deployment](Deployment)** - Production deployment guides
+
+### Core Features
+- **[User Management](User-Management)** - Managing admins and affiliates
+- **[Referral Tracking](Referral-Tracking)** - How referral tracking works
+- **[Commission System](Commission-System)** - Commission rules and calculations
+- **[Payout Processing](Payout-Processing)** - Managing affiliate payouts
+- **[Email System](Email-System)** - Email notifications and templates
+- **[Analytics Dashboard](Analytics-Dashboard)** - Metrics and reporting
+
+### API Documentation
+- **[API Overview](API-Overview)** - API architecture and authentication
+- **[Admin API](Admin-API)** - Admin endpoints reference
+- **[Affiliate API](Affiliate-API)** - Affiliate endpoints reference
+- **[Auth API](Auth-API)** - Authentication endpoints
+- **[Webhook API](Webhook-API)** - Webhook integration
+
+### Development
+- **[Development Setup](Development-Setup)** - Local development environment
+- **[Database Schema](Database-Schema)** - Database structure and relationships
+- **[Architecture](Architecture)** - System architecture and design
+- **[Contributing](Contributing)** - How to contribute to Refferq
+- **[Code Style Guide](Code-Style-Guide)** - Coding standards and conventions
+- **[Testing Guide](Testing-Guide)** - Testing strategies and tools
+
+### Guides & Tutorials
+- **[Creating Your First Affiliate Program](Creating-First-Program)** - Step-by-step tutorial
+- **[Customizing Email Templates](Customizing-Emails)** - Email customization guide
+- **[Setting Up Webhooks](Setting-Up-Webhooks)** - Webhook integration guide
+- **[White Label Customization](White-Label-Guide)** - Branding customization
+- **[Multi-Tenant Setup](Multi-Tenant-Setup)** - Running multiple programs
+
+### Advanced Topics
+- **[Security Best Practices](Security-Best-Practices)** - Securing your installation
+- **[Performance Optimization](Performance-Optimization)** - Scaling and optimization
+- **[Backup & Recovery](Backup-Recovery)** - Data backup strategies
+- **[Monitoring & Logging](Monitoring-Logging)** - Application monitoring
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+
+### Integration Guides
+- **[Stripe Integration](Stripe-Integration)** - Payment processing setup
+- **[Analytics Integration](Analytics-Integration)** - Google Analytics, Mixpanel, etc.
+- **[CRM Integration](CRM-Integration)** - Connecting to CRMs
+- **[Zapier Integration](Zapier-Integration)** - Automation workflows
+
+### Resources
+- **[FAQ](FAQ)** - Frequently asked questions
+- **[Roadmap](Roadmap)** - Future features and timeline
+- **[Changelog](Changelog)** - Version history and updates
+- **[Migration Guides](Migration-Guides)** - Upgrading between versions
+- **[Glossary](Glossary)** - Terms and definitions
+
+---
+
+## 🎯 What is Refferq?
+
+**Refferq** is a comprehensive, open-source affiliate management platform built with modern web technologies. It provides everything you need to create, manage, and scale your affiliate marketing program.
+
+### Key Features
+
+✅ **Complete Affiliate Portal** - Dashboard for affiliates to track earnings and manage referrals  
+✅ **Admin Control Panel** - Manage partners, approve referrals, process payouts  
+✅ **Real-time Analytics** - Track conversions, commissions, and performance  
+✅ **Automated Workflows** - Email notifications, commission calculations, payouts  
+✅ **Flexible Commission Rules** - Percentage-based and fixed commissions  
+✅ **White-Label Ready** - Customizable branding and subdomain support  
+
+### Technology Stack
+
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Backend:** Next.js App Router, API Routes
+- **Database:** PostgreSQL with Prisma ORM
+- **Authentication:** JWT with OTP verification
+- **Email:** Resend API
+- **Payments:** Stripe Connect (optional)
+
+---
+
+## 🚀 Quick Links
+
+### For New Users
+1. **[Quick Start Guide](Quick-Start-Guide)** - Get started in 5 minutes
+2. **[Installation](Installation)** - Step-by-step setup
+3. **[Configuration](Configuration)** - Configure environment variables
+
+### For Developers
+1. **[Development Setup](Development-Setup)** - Set up your dev environment
+2. **[Architecture](Architecture)** - Understand the system design
+3. **[Contributing](Contributing)** - Contribute to the project
+
+### For Admins
+1. **[User Management](User-Management)** - Managing users
+2. **[Commission System](Commission-System)** - Setting up commissions
+3. **[Payout Processing](Payout-Processing)** - Processing payments
+
+---
+
+## 💡 Use Cases
+
+Refferq is perfect for:
+
+- **SaaS Companies** - Grow through affiliate partnerships
+- **E-commerce Stores** - Reward customer referrals
+- **Digital Products** - Course creators, software vendors
+- **Service Businesses** - Consultants, agencies, service providers
+- **Marketplaces** - Multi-vendor platforms
+- **Membership Sites** - Recurring revenue businesses
+
+---
+
+## 🌟 Why Choose Refferq?
+
+### Open Source & Free
+- MIT Licensed - use commercially without restrictions
+- Full source code access
+- No vendor lock-in
+- Active community support
+
+### Production Ready
+- Built with enterprise-grade technologies
+- Comprehensive test coverage
+- Security best practices
+- Scalable architecture
+
+### Developer Friendly
+- Well-documented API
+- TypeScript for type safety
+- Modern tech stack
+- Easy to customize and extend
+
+### Feature Complete
+- Everything you need out of the box
+- No expensive plugins required
+- Regular updates and improvements
+- Community-driven roadmap
+
+---
+
+## 📊 Current Status
+
+**Version:** 1.0.0  
+**Status:** Production Ready ✅  
+**Last Updated:** October 2025  
+**License:** MIT  
+
+### Recent Updates
+- ✅ Email notification system with Resend
+- ✅ OTP-based authentication
+- ✅ Affiliate status management (PENDING/ACTIVE)
+- ✅ Batch operations for admin
+- ✅ Comprehensive API documentation
+- ✅ Production deployment guides
+
+### Upcoming Features
+See our **[Roadmap](Roadmap)** for planned features and timeline.
+
+---
+
+## 🤝 Community & Support
+
+### Getting Help
+- **Wiki Documentation** - You're reading it!
+- **GitHub Issues** - Report bugs and request features
+- **GitHub Discussions** - Ask questions and share ideas
+- **Email Support** - hello@refferq.com
+
+### Contributing
+We welcome contributions! See our **[Contributing Guide](Contributing)** to get started.
+
+### Code of Conduct
+Please read our **[Code of Conduct](Code-of-Conduct)** before participating in the community.
+
+---
+
+## 📈 Project Stats
+
+- **🎯 31 API Endpoints** - Comprehensive REST API
+- **📊 6 Email Templates** - Professional email notifications
+- **🔐 JWT Authentication** - Secure token-based auth with OTP
+- **💾 PostgreSQL Database** - Reliable and scalable data storage
+- **📱 Responsive Design** - Mobile-friendly interface
+- **🌍 Production Ready** - Deploy to Vercel, AWS, or your own servers
+
+---
+
+## 🗺️ Navigation Tips
+
+### Using This Wiki
+
+1. **Search** - Use the search bar to find specific topics
+2. **Sidebar** - Browse categories in the sidebar
+3. **Breadcrumbs** - Track your location within the wiki
+4. **Internal Links** - Click blue links to navigate between pages
+5. **External Links** - Links to GitHub, docs, and resources
+
+### Recommended Reading Order
+
+#### New to Refferq?
+1. Quick Start Guide
+2. Installation
+3. Configuration
+4. Creating Your First Affiliate Program
+
+#### Setting Up for Production?
+1. Deployment
+2. Security Best Practices
+3. Email System
+4. Monitoring & Logging
+
+#### Want to Contribute?
+1. Development Setup
+2. Architecture
+3. Contributing
+4. Code Style Guide
+
+---
+
+## 📝 License
+
+Refferq is open source software licensed under the **[MIT License](https://github.com/refferq/refferq/blob/main/LICENSE)**.
+
+Copyright © 2025 Refferq Team
+
+---
+
+## 🎓 Learn More
+
+- **[GitHub Repository](https://github.com/refferq/refferq)** - Source code
+- **[Live Demo](https://demo.refferq.com)** - Try it out (coming soon)
+- **[API Documentation](API-Overview)** - REST API reference
+- **[Blog](https://blog.refferq.com)** - Tutorials and updates (coming soon)
+
+---
+
+<p align="center">
+  Made with ❤️ by the Refferq Team
+</p>
+
+<p align="center">
+  <a href="https://github.com/refferq/refferq">⭐ Star us on GitHub</a>
 </p>
