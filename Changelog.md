@@ -1,475 +1,435 @@
-# Roadmap
+# Changelog
 
-This roadmap outlines the planned features and improvements for Refferq. Items are subject to change based on community feedback and priorities.
+All notable changes to Refferq will be documented in this file.
 
----
-
-## 🎯 Vision
-
-To become the **most comprehensive, developer-friendly, and feature-rich open-source affiliate management platform** that empowers businesses of all sizes to build and scale their affiliate programs.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## ✅ Version 1.0.0 (October 2025)
+## [1.1.0] - 2025-12-14
 
-**Status:** Released
+### 🎨 UI Modernization & Analytics Release
 
-### Core Features
-- ✅ User authentication with JWT + OTP
-- ✅ Admin dashboard with analytics
-- ✅ Affiliate portal with earnings tracking
-- ✅ Referral submission and tracking
-- ✅ Commission calculation system
-- ✅ Payout processing (Bank CSV, Stripe Connect)
-- ✅ Email notifications (Resend integration)
-- ✅ User status management (PENDING/ACTIVE/INACTIVE/SUSPENDED)
-- ✅ Batch operations for admin
-- ✅ Comprehensive API (31 endpoints)
+This release focuses on modernizing the user interface, adding comprehensive analytics/reporting, and implementing webhooks system.
 
-### Documentation
-- ✅ Complete README.md
-- ✅ API documentation
-- ✅ Deployment guides
-- ✅ Database schema documentation
-- ✅ Email configuration guide
-- ✅ Contributing guidelines
+### ✨ Added
 
-### Infrastructure
-- ✅ PostgreSQL database with Prisma ORM
-- ✅ Next.js 15 with App Router
-- ✅ TypeScript throughout
-- ✅ Vercel deployment ready
-- ✅ MIT License
+#### Analytics & Reporting Dashboard
+- Real-time conversion tracking
+- Revenue attribution charts with visual graphs
+- Top performers leaderboard
+- Geographic analytics
+- Traffic source tracking
+- Conversion funnel visualization
+- Custom date range filtering (Today, 7 days, 30 days, 90 days, 1 year)
+- Export reports (CSV, PDF)
+- Performance comparisons
+- ROI calculator
 
----
-
-## ✅ Version 1.1.0 (Current - December 2025)
-
-**Status:** Released  
-**Focus:** UI Modernization, Analytics & Webhooks
-
-### Completed Features
-
-#### UI Modernization
-- ✅ Modern gradient backgrounds and glass-morphism effects
-- ✅ Improved sidebar with better visual hierarchy
-- ✅ Enhanced navigation with hover states and transitions
-- ✅ Refined card shadows and border styling
-- ✅ Better typography and spacing
-- ✅ Smooth animations and micro-interactions
-
-#### Analytics Dashboard
-- ✅ Real-time conversion tracking
-- ✅ Revenue attribution charts
-- ✅ Top performers leaderboard
-- ✅ Geographic analytics
-- ✅ Traffic source tracking
-- ✅ Conversion funnel visualization
-- ✅ Custom date range filtering
-- ✅ Export reports (CSV, PDF)
-
-#### Reporting System
-- ✅ Performance comparisons
-- ✅ ROI calculator
+#### Webhooks System
+- Webhook management API (CRUD operations)
+- Support for 12 event types:
+  - affiliate.created, affiliate.approved, affiliate.rejected
+  - referral.submitted, referral.approved, referral.rejected
+  - commission.created, commission.approved, commission.paid
+  - payout.requested, payout.completed, payout.failed
+- Webhook signature verification (HMAC SHA-256)
+- Automatic retry logic with exponential backoff
+- Webhook logs and delivery tracking
+- Test webhook functionality
+- Auto-disable after 5 consecutive failures
 
 #### Admin Improvements
-- ✅ Bulk affiliate approval
-- ✅ Advanced search and filters
-- ✅ Activity audit logs
-- ✅ Quick actions toolbar
+- Bulk affiliate approval/rejection
+- Advanced search and filters
+- Activity audit logs
+- Quick actions toolbar
+- Enhanced partner management
 
-#### API Enhancements (Webhooks)
-- ✅ Webhooks for key events (12 event types)
-- ✅ Webhook retry logic with exponential backoff
-- ✅ Webhook signature verification
-- ✅ Webhook logs and delivery tracking
+#### Admin Dashboard UI
+- Modern gradient backgrounds and glass-morphism effects
+- Improved sidebar with better visual hierarchy
+- Enhanced navigation with hover states and transitions
+- Refined card shadows and border styling
+- Better typography and spacing
+- Smooth animations and micro-interactions
 
-#### Settings & Integration
-- ✅ Simplified integration to Custom Integration only
-- ✅ Removed third-party provider dependencies
+#### Affiliate Portal UI
+- Consistent modern design language
+- Improved stats cards with gradient accents
+- Better form styling and input states
+- Enhanced table designs with hover effects
+- Refined button styles and interactions
 
 #### Database
-- ✅ New Webhook model
-- ✅ New WebhookLog model
-- ✅ WebhookStatus enum
+- New `Webhook` model for webhook configurations
+- New `WebhookLog` model for delivery tracking
+- New `WebhookStatus` enum (PENDING, SUCCESS, FAILED, RETRYING)
+
+
+### 🔄 Changed
+
+#### Settings & Integration
+- Simplified integration provider to "Custom Integration" only
+- Removed third-party provider options (Tolt.io, Rewardful, Tapfiliate, PartnerStack)
+
+#### CSS & Styling
+- New CSS custom properties for consistent theming
+- Added utility classes for modern effects
+- Improved responsive breakpoints
+
+### 🗑️ Removed
+- Third-party integration provider options from Settings
+
+### 📦 Dependencies
+- All packages remain at latest stable versions
 
 ---
 
-## 🚀 Version 1.2.0 (Q1 2026)
+## [1.0.0] - 2025-10-10
 
-**Target:** January 2026  
-**Focus:** Advanced Reporting & API Enhancements
+### 🎉 Initial Release
 
-### Planned Features
+The first stable release of Refferq - a comprehensive open-source affiliate management platform.
 
-#### Advanced Reporting
-- [ ] Automated weekly/monthly reports
-- [ ] Custom report builder
-- [ ] Email report delivery
-- [ ] Cohort analysis
+### ✨ Added
 
-#### Admin Improvements
-- [ ] Admin notification preferences
-- [ ] Dashboard customization
+#### Core Features
+- **User Authentication**
+  - JWT-based authentication system
+  - OTP (One-Time Password) email verification
+  - Password-less login flow
+  - Session management with cookies
+  - Secure token refresh mechanism
 
-#### API Enhancements
-- [ ] API rate limiting
-- [ ] API key management
-- [ ] API usage analytics
-#### API Enhancements
-- [ ] API rate limiting
-- [ ] API key management
-- [ ] API usage analytics
+- **Admin Dashboard**
+  - Comprehensive analytics overview
+  - Affiliate management (approve, reject, suspend)
+  - Referral tracking and approval
+  - Commission management
+  - Payout processing interface
+  - Program settings configuration
+  - Batch operations (status changes, deletions)
 
----
+- **Affiliate Portal**
+  - Personal dashboard with earnings overview
+  - Referral submission form
+  - Referral history and status tracking
+  - Commission breakdown
+  - Payout history
+  - Profile management
+  - Unique referral code and links
 
-## 🎨 Version 1.3.0 (Q2 2026)
+- **Referral System**
+  - Manual referral submission
+  - Automatic tracking with referral codes
+  - Status workflow (PENDING → APPROVED/REJECTED)
+  - Referral details (name, email, company, value)
+  - Notes and feedback system
 
-**Target:** April 2026  
-**Focus:** Customization & White-Label
+- **Commission System**
+  - Flexible commission rules (percentage & fixed)
+  - Automatic commission calculation
+  - Commission approval workflow
+  - Commission history tracking
+  - Unpaid/paid status management
 
-### Planned Features
+- **Payout System**
+  - Multiple payout methods (Bank CSV, Stripe Connect)
+  - Batch payout processing
+  - Payout history tracking
+  - Status tracking (PENDING, PROCESSING, COMPLETED, FAILED)
+  - Minimum payout thresholds
 
-#### White-Label Capabilities
-- [ ] Custom branding (logo, colors, fonts)
-- [ ] Custom domain support
-- [ ] Multi-language support (i18n)
-- [ ] Custom email templates editor
-- [ ] Custom CSS/styling
-- [ ] Branded affiliate portal
-- [ ] Custom terms & conditions
+- **Email Notifications**
+  - Welcome emails for new registrations
+  - Referral submission notifications to admins
+  - Approval/rejection emails to affiliates
+  - Payout confirmation emails
+  - Password reset emails
+  - Email verification
+  - Professional HTML templates with Refferq branding
 
-#### Theme System
-- [ ] Multiple pre-built themes
-- [ ] Dark mode support
-- [ ] Theme customizer UI
-- [ ] Custom component library
-- [ ] Mobile app themes
+- **User Management**
+  - Role-based access (ADMIN, AFFILIATE)
+  - Status management (PENDING, ACTIVE, INACTIVE, SUSPENDED)
+  - User profile management
+  - Account settings
+  - Group assignments
 
-#### Customization Tools
-- [ ] Visual email editor
-- [ ] Landing page builder
-- [ ] Custom field builder
-- [ ] Form customization
-- [ ] Dashboard widget builder
+#### API Endpoints (31 Total)
 
----
+**Admin API (18 endpoints)**
+- `GET/POST /api/admin/affiliates` - List and manage affiliates
+- `PATCH/DELETE /api/admin/affiliates/[id]` - Update/delete individual affiliate
+- `POST /api/admin/affiliates/batch` - Batch operations
+- `GET /api/admin/dashboard` - Dashboard analytics
+- `GET /api/admin/analytics` - Detailed analytics
+- `GET /api/admin/reports` - Generate reports
+- `GET/POST /api/admin/referrals` - Manage referrals
+- `PUT/PATCH/DELETE /api/admin/referrals/[id]` - Update/delete referral
+- `GET/POST /api/admin/payouts` - Process payouts
+- `GET/PUT /api/admin/settings` - Program settings
+- `GET/PUT /api/admin/settings/profile` - Admin profile
+- `PUT /api/admin/settings/integration` - Integration settings
+- `POST /api/admin/emails/test` - Test email configuration
 
-## 💰 Version 1.4.0 (Q3 2026)
+**Affiliate API (6 endpoints)**
+- `GET/POST /api/affiliate/referrals` - Submit and view referrals
+- `GET /api/affiliate/payouts` - View payout history
+- `GET/PUT /api/affiliate/profile` - Manage profile
 
-**Target:** July 2026  
-**Focus:** Advanced Commission System
+**Auth API (7 endpoints)**
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
+- `GET /api/auth/me` - Get current user
+- `POST /api/auth/send-otp` - Send OTP code
+- `POST /api/auth/verify-otp` - Verify OTP code
 
-### Planned Features
+**Webhook API (1 endpoint)**
+- `POST /api/webhook/conversion` - External conversion tracking
 
-#### Commission Enhancements
-- [ ] Tiered commission structures
-- [ ] Performance-based bonuses
-- [ ] Recurring commission support
-- [ ] Lifetime value tracking
-- [ ] Commission caps and limits
-- [ ] Group-based commission rates
-- [ ] Product-specific commissions
-- [ ] Time-based commission rules
+**Testing API (1 endpoint)**
+- `POST /api/test/email` - Email testing
 
-#### Payout System
-- [ ] Multiple payout methods (PayPal, Wise, etc.)
-- [ ] Automatic payout scheduling
-- [ ] Payout thresholds per affiliate
-- [ ] Tax document generation (1099, etc.)
-- [ ] Multi-currency support
-- [ ] Payout history tracking
-- [ ] Dispute management
+#### Database Schema
+- **Users** - User accounts with roles and status
+- **Affiliates** - Affiliate profiles with referral codes
+- **Referrals** - Tracked referrals with commissions
+- **Commissions** - Commission records and calculations
+- **Payouts** - Payout history and status
+- **AuditLogs** - Activity tracking and auditing
+- **ProgramSettings** - Configurable program settings
 
-#### Financial Reporting
-- [ ] Tax reporting
-- [ ] Profit & loss statements
-- [ ] Commission forecasting
-- [ ] Budget tracking
-- [ ] Expense management
-
----
-
-## 🔗 Version 1.5.0 (Q4 2026)
-
-**Target:** October 2026  
-**Focus:** Integrations & Ecosystem
-
-### Planned Features
-
-#### E-commerce Integrations
-- [ ] Shopify plugin
-- [ ] WooCommerce plugin
-- [ ] Magento integration
-- [ ] BigCommerce integration
-- [ ] Custom cart integration
-
-#### Payment Processors
-- [ ] PayPal integration
-- [ ] Square integration
-- [ ] Wise integration
-- [ ] Payoneer integration
-- [ ] Cryptocurrency payouts
-
-#### CRM Integrations
-- [ ] HubSpot integration
-- [ ] Salesforce integration
-- [ ] Pipedrive integration
-- [ ] Zoho CRM integration
-
-#### Marketing Tools
-- [ ] Mailchimp integration
-- [ ] ConvertKit integration
-- [ ] Google Analytics integration
-- [ ] Facebook Pixel integration
-- [ ] Custom tracking pixels
-
-#### Automation
-- [ ] Zapier integration
-- [ ] Make.com integration
-- [ ] Custom workflow builder
-- [ ] Automated email sequences
-- [ ] Trigger-based actions
-
----
-
-## 🚀 Version 1.6.0 (Q1 2027)
-
-**Target:** January 2027  
-**Focus:** Advanced Features & Scale
-
-### Planned Features
-
-#### Multi-Tier Affiliates
-- [ ] Affiliate hierarchy (MLM support)
-- [ ] Sub-affiliate management
-- [ ] Network-wide analytics
-- [ ] Multi-level commissions
-- [ ] Team performance tracking
-
-#### Advanced Tracking
-- [ ] Cross-device tracking
-- [ ] Cookie-less tracking
-- [ ] Server-side tracking
-- [ ] UTM parameter support
-- [ ] Custom parameter tracking
-- [ ] Attribution modeling
-
-#### Fraud Prevention
-- [ ] Duplicate detection
-- [ ] IP blocking
-- [ ] Click fraud detection
-- [ ] Automated fraud alerts
-- [ ] Manual review queue
-- [ ] Blacklist management
-
-#### Performance
-- [ ] Redis caching
-- [ ] CDN integration
-- [ ] Database optimization
-- [ ] API response caching
-- [ ] Load balancing support
-- [ ] Horizontal scaling
-
-#### Mobile App
-- [ ] iOS app (React Native)
-- [ ] Android app (React Native)
-- [ ] Push notifications
-- [ ] Offline mode
-- [ ] QR code scanning
-
----
-
-## 🔮 Version 2.0.0 (2027)
-
-**Target:** Mid 2027  
-**Focus:** Enterprise Features & AI
-
-### Planned Features
-
-#### Enterprise Features
-- [ ] Multi-tenant architecture
-- [ ] SSO (SAML, OAuth)
-- [ ] Advanced permissions (RBAC)
-- [ ] Custom roles
-- [ ] Team management
-- [ ] Department-based access
-- [ ] Compliance tools (GDPR, CCPA)
-
-#### AI & Machine Learning
-- [ ] Predictive analytics
-- [ ] Fraud detection AI
-- [ ] Smart commission recommendations
-- [ ] Conversion optimization
-- [ ] Churn prediction
-- [ ] Automated insights
-
-#### Advanced Analytics
-- [ ] Predictive modeling
-- [ ] A/B testing platform
-- [ ] Customer lifetime value
-- [ ] Cohort retention analysis
-- [ ] Attribution modeling
-- [ ] Marketing mix modeling
+#### Documentation
+- Comprehensive README.md
+- API documentation (2000+ lines)
+- Deployment guides (Vercel, AWS, Docker)
+- Database schema documentation
+- Email configuration guide (300+ lines)
+- Email implementation guide
+- Contributing guidelines
+- Code of Conduct
+- MIT License
 
 #### Developer Tools
-- [ ] GraphQL API
-- [ ] SDK libraries (JS, Python, PHP)
-- [ ] CLI tools
-- [ ] Local development tools
-- [ ] Testing frameworks
-- [ ] API playground
+- Email testing script (`npm run test:email`)
+- Prisma Studio integration
+- TypeScript throughout
+- ESLint configuration
+- Prettier configuration
+- Environment variable templates
+
+#### UI/UX
+- Modern, responsive design
+- Tailwind CSS styling
+- Green branding (#10b981)
+- Mobile-friendly interface
+- Accessible forms
+- Loading states
+- Error handling
+- Toast notifications
+
+### 🔧 Technical Stack
+- **Frontend:** Next.js 15.2.3, React 19, TypeScript 5.8
+- **Backend:** Next.js App Router, API Routes
+- **Database:** PostgreSQL with Prisma ORM 6.16.3
+- **Authentication:** JWT via jose library
+- **Email:** Resend API
+- **Styling:** Tailwind CSS 3.4
+- **Validation:** Zod
+- **HTTP Client:** Axios
+- **Date Handling:** date-fns
+- **Icons:** Lucide React
+- **Charts:** Recharts
+
+### 📦 Dependencies
+- Production: 28 packages
+- Development: 24 packages
+- Zero vulnerabilities
+
+### 🚀 Deployment
+- Vercel deployment ready
+- Docker support
+- Environment variable configuration
+- Database migration support
+- Production build optimization
+
+### 📚 Wiki
+- Home page with navigation
+- Quick Start Guide (5-minute setup)
+- Roadmap with future features
+- Changelog (this page)
+- FAQ
+- Troubleshooting guide
 
 ---
 
-## 💡 Backlog (Future Considerations)
+## [Unreleased]
 
-These features are being considered but not yet scheduled:
+Features in development or planned for next release.
 
-### Community Requests
-- [ ] Affiliate marketplace
-- [ ] Resource library
-- [ ] Training courses for affiliates
-- [ ] Community forum
-- [ ] Affiliate leaderboards
-- [ ] Gamification features
-- [ ] Badge system
-- [ ] Challenges and contests
+### 🔄 In Progress
+- Enhanced analytics dashboard
+- Webhook system for integrations
+- Advanced search and filtering
+- Performance monitoring
 
-### Technical Improvements
-- [ ] Microservices architecture
-- [ ] Kubernetes deployment
-- [ ] Real-time collaboration
-- [ ] Advanced search (Elasticsearch)
-- [ ] Time-series data (InfluxDB)
-- [ ] Message queue (RabbitMQ)
-
-### Business Features
-- [ ] Affiliate onboarding wizard
-- [ ] Contract management
-- [ ] NDA signing
-- [ ] Affiliate agreements
-- [ ] Compliance tracking
-- [ ] Legal document storage
+### 📝 Planned
+See our [Roadmap](Roadmap) for upcoming features.
 
 ---
 
-## 📊 Priority Matrix
+## Version History Summary
 
-### High Priority (Next 3 Months)
-1. Enhanced analytics dashboard
-2. Webhook system
-3. Multi-language support
-4. Advanced commission rules
-5. Payout automation
-
-### Medium Priority (3-6 Months)
-1. White-label customization
-2. E-commerce integrations
-3. Mobile app
-4. Fraud prevention
-5. Performance optimization
-
-### Low Priority (6+ Months)
-1. Multi-tier affiliates
-2. AI features
-3. Enterprise features
-4. Marketplace
-5. GraphQL API
+| Version | Release Date | Highlights |
+|---------|--------------|------------|
+| 1.1.0 | 2025-12-14 | 🎨 UI Modernization, Analytics Dashboard, Webhooks System |
+| 1.0.0 | 2025-10-10 | 🎉 Initial release with core features |
 
 ---
 
-## 🤝 Community Input
+## Migration Guides
 
-We value community feedback! Here's how you can influence the roadmap:
+### From Pre-Release to 1.0.0
 
-### Vote on Features
-- **[GitHub Discussions](https://github.com/refferq/refferq/discussions)** - Vote on feature requests
-- **[Feature Request Form](https://github.com/refferq/refferq/issues/new?template=feature_request.md)** - Suggest new features
-
-### Contribute
-- **[Open Issues](https://github.com/refferq/refferq/issues)** - Pick up an issue
-- **[Pull Requests](https://github.com/refferq/refferq/pulls)** - Submit improvements
-- **[Contributing Guide](Contributing)** - Learn how to contribute
-
-### Sponsor Features
-Want a feature prioritized? Consider sponsoring development:
-- Email: hello@refferq.com
-- GitHub Sponsors: Coming soon
+No migration needed - this is the first stable release.
 
 ---
 
-## 📅 Release Schedule
+## Breaking Changes
 
-- **Minor Updates:** Monthly (bug fixes, small improvements)
-- **Feature Releases:** Quarterly (new features, enhancements)
-- **Major Versions:** Annually (breaking changes, major rewrites)
-
-### Release Naming
-- **X.0.0** - Major version (breaking changes)
-- **1.X.0** - Minor version (new features)
-- **1.0.X** - Patch version (bug fixes)
+### Version 1.0.0
+- First release - no breaking changes
 
 ---
 
-## 🔄 Recently Completed
+## Deprecations
 
-### October 2025
-- ✅ Email notification system with Resend
-- ✅ OTP-based authentication
-- ✅ Affiliate status management
-- ✅ Batch operations for admin
-- ✅ Complete API documentation
-- ✅ Production deployment guides
-- ✅ Comprehensive wiki
-
-### September 2025
-- ✅ Initial release (v1.0.0)
-- ✅ Core affiliate management features
-- ✅ Admin dashboard
-- ✅ Affiliate portal
-- ✅ Commission system
-- ✅ Payout processing
+### Version 1.0.0
+- No deprecations in initial release
 
 ---
 
-## 📣 Stay Updated
+## Security Updates
 
-- **[GitHub Releases](https://github.com/refferq/refferq/releases)** - Version updates
-- **[Changelog](Changelog)** - Detailed changes
-- **[Blog](https://blog.refferq.com)** - Announcements (coming soon)
-- **[Twitter](https://twitter.com/refferq)** - Quick updates (coming soon)
-- **[Newsletter](https://refferq.com/newsletter)** - Monthly digest (coming soon)
+### Version 1.0.0
+- JWT authentication with secure token handling
+- Password hashing with bcrypt
+- CSRF protection
+- XSS prevention
+- SQL injection prevention via Prisma
+- Rate limiting recommended for production
 
 ---
 
-## 🎯 Long-Term Goals
+## Known Issues
 
-### 2025-2026
-- Become the #1 open-source affiliate platform
-- 1,000+ GitHub stars
-- 100+ contributors
-- 50+ production deployments
+### Version 1.0.0
 
-### 2027-2028
-- 10,000+ GitHub stars
-- 500+ contributors
-- 1,000+ production deployments
-- Enterprise adoption
+**Minor Issues:**
+- Email delivery may be slow with free Resend tier
+- Prisma Studio requires manual start
+- No automatic session refresh (manual re-login required)
 
-### 2029+
-- Industry standard for affiliate management
-- Large enterprise clients
-- Global community
-- Sustainable open-source business model
+**Workarounds:**
+- Upgrade Resend plan for faster delivery
+- Use `npx prisma studio` command
+- Set longer JWT expiration times
+
+**Planned Fixes:**
+- Automatic session refresh (v1.1.0)
+- Integrated Prisma Studio (v1.2.0)
+- Email queue system (v1.3.0)
+
+---
+
+## Contributors
+
+### Version 1.0.0
+
+Special thanks to everyone who contributed to the initial release:
+
+- **Refferq Team** - Core development
+- **Community** - Testing and feedback
+
+Want to contribute? See our [Contributing Guide](Contributing).
+
+---
+
+## Release Notes Format
+
+Each release includes:
+
+### Added ✨
+New features and functionality
+
+### Changed 🔄
+Changes to existing features
+
+### Deprecated ⚠️
+Features marked for removal
+
+### Removed 🗑️
+Removed features
+
+### Fixed 🐛
+Bug fixes
+
+### Security 🔒
+Security improvements
+
+---
+
+## Semantic Versioning
+
+Refferq follows [Semantic Versioning](https://semver.org/):
+
+- **MAJOR** (X.0.0) - Breaking changes
+- **MINOR** (1.X.0) - New features (backwards compatible)
+- **PATCH** (1.0.X) - Bug fixes (backwards compatible)
+
+---
+
+## Release Schedule
+
+- **Patch Releases:** As needed (bug fixes)
+- **Minor Releases:** Quarterly (new features)
+- **Major Releases:** Annually (breaking changes)
+
+---
+
+## Getting Updates
+
+Stay informed about new releases:
+
+- **[GitHub Releases](https://github.com/refferq/refferq/releases)** - Official releases
+- **[GitHub Watch](https://github.com/refferq/refferq)** - Get notifications
+- **[Roadmap](Roadmap)** - See what's coming
+- **Email:** hello@refferq.com - Contact for updates
+
+---
+
+## Version Support
+
+| Version | Status | Support Until |
+|---------|--------|---------------|
+| 1.0.x | Current | Ongoing |
+
+### Support Policy
+- **Current Version:** Full support with updates
+- **Previous Minor:** Security updates only (6 months)
+- **Older Versions:** No support (upgrade recommended)
 
 ---
 
 <p align="center">
-  <strong>Have ideas for the roadmap?</strong><br>
-  Share your thoughts in <a href="https://github.com/refferq/refferq/discussions">GitHub Discussions</a>
+  <strong>Have feedback on a release?</strong><br>
+  Share it in <a href="https://github.com/refferq/refferq/discussions">GitHub Discussions</a>
 </p>
 
 <p align="center">
-  Last Updated: October 10, 2025
+  Last Updated: December 14, 2025
 </p>
