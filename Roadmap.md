@@ -43,7 +43,7 @@ To become the **most comprehensive, developer-friendly, and feature-rich open-so
 
 ---
 
-## ✅ Version 1.1.0 (Current - December 2025)
+## ✅ Version 1.1.0 (December 2025)
 
 **Status:** Released  
 **Focus:** UI Modernization, Analytics & Webhooks
