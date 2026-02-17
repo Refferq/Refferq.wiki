@@ -1,7 +1,7 @@
 # Welcome to the Refferq Wiki! 🎉
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/refferq/refferq/main/public/images/refferq-logo.svg" alt="Refferq Logo" width="200"/>
+  <img src="https://raw.githubusercontent.com/refferq/refferq/main/public/images/logo/refferq-logo.svg" alt="Refferq Logo" width="200"/>
 </p>
 
 <p align="center">
@@ -86,7 +86,7 @@
 
 ### Technology Stack
 
-- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui
 - **Backend:** Next.js App Router, API Routes
 - **Database:** PostgreSQL with Prisma ORM
 - **Authentication:** JWT with OTP verification
@@ -157,18 +157,22 @@ Refferq is perfect for:
 
 ## 📊 Current Status
 
-**Version:** 1.0.0  
+**Version:** 1.3.0  
 **Status:** Production Ready ✅  
-**Last Updated:** October 2025  
+**Last Updated:** February 2026  
 **License:** MIT  
 
-### Recent Updates
-- ✅ Email notification system with Resend
-- ✅ OTP-based authentication
-- ✅ Affiliate status management (PENDING/ACTIVE)
-- ✅ Batch operations for admin
-- ✅ Comprehensive API documentation
-- ✅ Production deployment guides
+### Recent Updates (v1.3.0)
+- ✅ 3 CRITICAL security fixes: login JWT, password hashing, referral tracking
+- ✅ PrismaClient singleton migration across 36 files (no more connection leaks)
+- ✅ 7 new admin pages: invoices, team, programs, coupons, resources, emails, program-settings
+- ✅ 5 affiliate sub-pages: referrals, payouts, resources, reports, settings
+- ✅ 10+ new API routes with full CRUD
+- ✅ 5 new database models (28 total)
+- ✅ 156-assertion production test suite — all passing
+- ✅ 6 dead code files removed
+- ✅ Commission rates now use partner group configuration
+- ✅ Zero TypeScript errors
 
 ### Upcoming Features
 See our **[Roadmap](Roadmap)** for planned features and timeline.
@@ -193,12 +197,12 @@ Please read our **[Code of Conduct](Code-of-Conduct)** before participating in t
 
 ## 📈 Project Stats
 
-- **🎯 31 API Endpoints** - Comprehensive REST API
-- **📊 6 Email Templates** - Professional email notifications
-- **🔐 JWT Authentication** - Secure token-based auth with OTP
-- **💾 PostgreSQL Database** - Reliable and scalable data storage
-- **📱 Responsive Design** - Mobile-friendly interface
-- **🌍 Production Ready** - Deploy to Vercel, AWS, or your own servers
+- **🎯 48+ API Endpoints** — Comprehensive REST API
+- **📊 28 Database Models** — Full-featured data layer
+- **🔐 JWT + OTP Authentication** — Secure token-based auth
+- **💾 PostgreSQL Database** — Reliable and scalable data storage
+- **📱 Responsive Design** — Mobile-friendly with shadcn/ui
+- **🌍 Production Ready** — 156 tests passing, zero TS errors
 
 ---
 
